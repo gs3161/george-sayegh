@@ -48,3 +48,8 @@ body {
 @media (hover: hover) {
   .exp-row:hover { background: rgba(56,189,248,.045); border-color: rgba(56,189,248,.35); }
 }
+
+/* Sticky rail scrolls internally on short viewports */
+.rail { scrollbar-width: thin; scrollbar-color: rgba(56,189,248,.35) transparent; }
+.rail::-webkit-scrollbar { width: 4px; }
+.rail::-webkit-scrollbar-thumb { background: rgba(56,189,248,.35); border-radius: 999px; }
