@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 const home = import.meta.env.BASE_URL;
 ---
 <Base>
-  <main id="main" class="mx-auto flex min-h-screen w-full max-w-3xl flex-col items-center justify-center px-5 text-center">
-    <p class="font-mono text-sky-400">404</p>
-    <h1 class="mt-3 text-4xl font-bold text-white">Page not found</h1>
-    <p class="mt-4 text-slate-300">That route doesn’t exist — everything lives on the front page.</p>
-    <a href={home} class="mt-8 rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-sky-300">Back home</a>
+  <main id="main" class="mx-auto flex min-h-dvh w-full max-w-3xl flex-col items-center justify-center px-5 text-center">
+    <p class="font-mono text-marker">404</p>
+    <h1 class="mt-3 font-display text-5xl font-medium text-ink">Page not found</h1>
+    <p class="mt-4 text-body">That route doesn’t exist — everything lives on the front page.</p>
+    <a href={home} class="mt-8 rounded-full bg-accent px-6 py-3 font-semibold text-white transition hover:bg-accent-dark">Back home</a>
   </main>
 </Base>
