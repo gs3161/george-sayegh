@@ -19,13 +19,18 @@ const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/george.j
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={favicon} />
-    <meta name="theme-color" content="#060a13" />
+    <meta name="theme-color" content="#070b14" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:alt" content="Portrait of George Sayegh" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,7 +44,8 @@ const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/george.j
       jobTitle: profile.role,
       email: `mailto:${profile.email}`,
       url: canonical.toString(),
-      sameAs: [profile.github],
+      sameAs: [profile.github, profile.linkedin],
+      image: ogImage.toString(),
       address: { '@type': 'PostalAddress', addressLocality: 'Stockholm', addressCountry: 'SE' },
       knowsAbout: ['Microsoft Azure', 'Cloud infrastructure', 'Automation', 'Bicep', 'PowerShell'],
     })} />
@@ -55,6 +61,18 @@ const ogImage = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/george.j
         { threshold: 0.12 },
       );
       document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+      // Highlight rail nav for the section in view
+      const links = new Map([...document.querySelectorAll('.rail-link')].map((a) => [a.getAttribute('href'), a]));
+      const spy = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (e.isIntersecting) {
+            links.forEach((a) => a.classList.remove('is-active'));
+            links.get('#' + e.target.id)?.classList.add('is-active');
+          }
+        }),
+        { rootMargin: '-40% 0px -55% 0px' },
+      );
+      document.querySelectorAll('section[id]').forEach((el) => spy.observe(el));
     </script>
   </body>
 </html>
