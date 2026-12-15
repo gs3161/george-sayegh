@@ -28,7 +28,7 @@ export const experience: Role[] = [
     period: 'Sep 2026 — Present',
     current: true,
     points: [
-      'Cloud Engineer in the Public Cloud team: cloud operations and optimisation for customer environments.',
+      'Public Cloud team: cloud operations and optimisation for customer environments.',
       'Automation and infrastructure as code with PowerShell, Bicep and Terraform.',
       'Microsoft 365 and Microsoft Entra ID administration and governance.',
       'Customer projects, including problem and change work.',
@@ -39,7 +39,7 @@ export const experience: Role[] = [
     title: 'Parental leave',
     company: '',
     period: 'Dec 2024 — Sep 2026',
-    points: ['Returned to work September 2026.'],
+    points: ['Full-time parenting.'],
     tags: [],
   },
   {

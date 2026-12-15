@@ -12,40 +12,38 @@ const nav = [
 ];
 const year = new Date().getFullYear();
 const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/george.jpg`;
-const proof = ['15+ years in IT', 'Azure certified · AI-102', 'Swedish · English · Arabic — fluent'];
-const issuers = [...new Set(certifications.map((c) => c.issuer))];
+const proof = ['15+ years in IT', 'Azure certified · AI-102', 'Swedish · English · Arabic fluent', profile.location];
+const microsoft = certifications.filter((c) => c.issuer === 'Microsoft');
+const otherCerts = certifications.filter((c) => c.issuer !== 'Microsoft');
 ---
 
 <Base>
-  <div class="mx-auto w-full max-w-[72rem] px-5 sm:px-8 lg:grid lg:grid-cols-[20rem_1fr] lg:gap-12">
-    <header class="rail pt-10 pb-2 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:py-12 lg:pr-2">
+  <div class="mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-14">
+    <header class="pt-10 pb-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:py-12 lg:pr-1 rail">
       <div>
-        <div class="flex items-center gap-5">
-          <img src={photo} alt="Portrait of George Sayegh" width="112" height="112" fetchpriority="high"
-               class="block h-20 w-20 shrink-0 rounded-full object-cover object-[50%_18%] ring-1 ring-white/15 saturate-[0.92] sm:h-28 sm:w-28" />
-          <div>
-            <h1 class="text-[2rem] leading-none font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-              George Sayegh
-            </h1>
-            <p class="mt-3 text-lg font-semibold text-slate-100">
-              Cloud Engineer <span class="font-normal text-slate-400">at Iver Sverige AB</span>
-            </p>
-          </div>
-        </div>
-        <p class="mt-5 max-w-md text-lg leading-relaxed text-slate-300">
+        <img src={photo} alt="Portrait of George Sayegh" width="112" height="112" fetchpriority="high"
+             class="block h-24 w-24 rounded-3xl object-cover object-[50%_18%] shadow-lg shadow-black/40 ring-1 ring-white/15 saturate-[0.95] sm:h-28 sm:w-28" />
+        <h1 class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
+          George<br />Sayegh
+        </h1>
+        <p class="mt-3 text-lg font-semibold text-slate-100">
+          Cloud Engineer <span class="font-normal whitespace-nowrap text-slate-400">· Iver Sverige AB</span>
+        </p>
+        <p class="mt-4 max-w-md leading-relaxed text-slate-300">
           I build and run <span class="font-semibold text-sky-300">Azure cloud environments</span> —
           automated, governed, and built to last.
         </p>
-        <ul class="mt-6 space-y-1.5 text-sm text-slate-300" aria-label="Key facts">
-          {proof.map((item) => <li class="flex gap-2"><span class="text-sky-400" aria-hidden="true">—</span>{item}</li>)}
-          <li class="flex gap-2"><span class="text-sky-400" aria-hidden="true">—</span>{profile.location}</li>
+        <ul class="mt-6 flex max-w-md flex-wrap gap-2" aria-label="Key facts">
+          {proof.map((item) => (
+            <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[0.8125rem] font-medium text-slate-200">{item}</li>
+          ))}
         </ul>
-        <nav class="mt-8 hidden lg:block" aria-label="Sections">
-          <ul class="space-y-1">
+        <nav class="mt-9 hidden lg:block" aria-label="Sections">
+          <ul class="space-y-0.5">
             {nav.map(([label, href]) => (
               <li>
-                <a href={href} class="rail-link group flex items-center gap-3 py-1.5 font-mono text-xs tracking-[0.2em] text-slate-400 uppercase hover:text-white">
-                  <span class="rail-line h-px w-8 bg-slate-600" aria-hidden="true"></span>
+                <a href={href} class="rail-link group flex items-center gap-3 rounded-lg px-2 py-2 font-mono text-xs tracking-[0.18em] text-slate-400 uppercase transition hover:bg-white/[0.04] hover:text-white">
+                  <span class="rail-line h-px w-7 bg-slate-600" aria-hidden="true"></span>
                   {label}
                 </a>
               </li>
@@ -53,78 +51,80 @@ const issuers = [...new Set(certifications.map((c) => c.issuer))];
           </ul>
         </nav>
       </div>
-      <div class="mt-8 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-10">
+      <div class="mt-8 flex flex-wrap items-center gap-2.5 lg:mt-auto lg:pt-10">
         <a href={`mailto:${profile.email}`}
-           class="rounded-full bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
+           class="rounded-full bg-sky-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
           Email me
         </a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
-           class="rounded-full border border-slate-500 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
+           class="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
           LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
         </a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer"
-           class="px-2 py-3 text-sm font-semibold text-slate-300 underline-offset-4 transition hover:text-sky-300 hover:underline">
+           class="px-2 py-2.5 text-sm font-semibold text-slate-300 underline-offset-4 transition hover:text-sky-300 hover:underline">
           GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
         </a>
       </div>
     </header>
 
-    <nav class="sticky top-0 z-40 -mx-5 overflow-x-auto bg-[#070b14]/85 px-5 backdrop-blur lg:hidden" aria-label="Sections">
-      <ul class="flex gap-2 py-3">
+    <nav class="sticky top-0 z-40 -mx-5 overflow-x-auto border-b border-white/[0.06] bg-[#070b14]/90 px-5 backdrop-blur lg:hidden" aria-label="Sections">
+      <ul class="flex gap-1.5 py-2.5">
         {nav.map(([label, href]) => (
-          <li><a href={href} class="flex min-h-11 items-center rounded-full border border-line px-4 text-sm whitespace-nowrap text-slate-200">{label}</a></li>
+          <li><a href={href} class="flex min-h-10 items-center rounded-full bg-white/[0.05] px-3.5 text-sm whitespace-nowrap text-slate-200">{label}</a></li>
         ))}
       </ul>
     </nav>
 
-    <main id="main" tabindex="-1" class="min-w-0 pb-2 lg:pt-16 lg:pb-6">
+    <main id="main" tabindex="-1" class="min-w-0 pb-2 lg:pt-12">
       <Section id="experience" eyebrow="01" title="Experience">
-        <ol class="divide-y divide-line">
+        <ol class="space-y-3">
           {experience.map((role) => (
-            <li class:list={['reveal grid gap-2 py-6 first:pt-0 sm:grid-cols-[9.5rem_1fr] sm:gap-6',
-              role.current && 'rounded-2xl border border-line border-l-2 border-l-sky-400 bg-panel p-5 sm:p-6']}>
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-col sm:items-start">
+            <li class:list={['reveal grid gap-2 rounded-2xl border border-transparent p-5 transition sm:grid-cols-[8.5rem_1fr] sm:gap-6 sm:p-6',
+              role.current ? 'border-sky-400/25 bg-panel shadow-lg shadow-black/20' : 'hover:border-white/[0.07] hover:bg-white/[0.025]']}>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-col sm:items-start sm:pt-1">
                 <p class="font-mono text-xs leading-5 tracking-wide text-slate-400 uppercase">{role.period}</p>
-                {role.current && <span class="flex items-center gap-1.5 text-xs font-semibold text-sky-300"><span class="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>Current</span>}
+                {role.current && <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-400/10 px-2.5 py-1 text-xs font-semibold text-sky-300"><span class="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>Current</span>}
               </div>
-              <div>
+              <div class="min-w-0">
                 <h3 class="text-lg font-semibold text-white">
                   {role.title}{role.company && <span class="font-normal text-sky-300"> · {role.company}</span>}
                 </h3>
                 {role.points.length > 0 && (
-                <ul class="mt-2 list-disc space-y-1.5 pl-5 leading-[1.7] text-slate-300 marker:text-sky-500">
-                  {role.points.map((point) => <li>{point}</li>)}
+                <ul class="mt-2.5 space-y-1.5 leading-[1.65] text-slate-300">
+                  {role.points.map((point) => (
+                    <li class="relative pl-4"><span class="absolute top-[0.65em] left-0 h-1 w-1 rounded-full bg-sky-500" aria-hidden="true"></span>{point}</li>
+                  ))}
                 </ul>
                 )}
                 {role.tags.length > 0 && (
-                <p class="mt-3 text-[0.8125rem] text-slate-400">{role.tags.join(' · ')}</p>
+                <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+                  {role.tags.map((tag) => <li class="rounded-md bg-white/[0.05] px-2 py-1 text-xs font-medium text-slate-300">{tag}</li>)}
+                </ul>
                 )}
               </div>
             </li>
           ))}
         </ol>
-        <p class="reveal mt-6 text-sm leading-relaxed text-slate-400">{earlier}</p>
+        <p class="reveal mt-5 px-1 text-sm leading-relaxed text-slate-400">{earlier}</p>
       </Section>
 
       <Section id="projects" eyebrow="02" title="Selected projects">
-        <div class="divide-y divide-line">
+        <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, i) => (
-            <article class="reveal grid gap-3 py-6 first:pt-0 sm:grid-cols-[3rem_1fr]">
-              <p class="font-mono text-sm text-sky-400">{String(i + 1).padStart(2, '0')}</p>
-              <div>
-                <h3 class="text-lg font-semibold text-white">
-                  {project.title} <span class="text-sm font-normal text-slate-400">· {project.org}</span>
-                </h3>
-                <p class="mt-2 leading-[1.7] text-slate-300">{project.description}</p>
-                <p class="mt-3 text-[0.8125rem] text-slate-400">{project.tags.join(' · ')}</p>
-              </div>
+            <article class="reveal flex flex-col rounded-2xl border border-white/[0.07] bg-panel p-5 transition hover:border-sky-400/30">
+              <p class="font-mono text-xs font-medium text-sky-400">{String(i + 1).padStart(2, '0')} · {project.org}</p>
+              <h3 class="mt-2.5 leading-snug font-semibold text-white">{project.title}</h3>
+              <p class="mt-2 flex-1 text-[0.95rem] leading-relaxed text-slate-300">{project.description}</p>
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => <li class="rounded-md bg-white/[0.05] px-2 py-1 text-xs font-medium text-slate-300">{tag}</li>)}
+              </ul>
             </article>
           ))}
         </div>
         <h3 class="mt-10 text-lg font-semibold text-white">Focus areas</h3>
-        <div class="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
           {services.map((service) => (
-            <article class="reveal">
+            <article class="reveal rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5">
               <h4 class="font-semibold text-slate-100">{service.title}</h4>
               <p class="mt-1.5 text-[0.95rem] leading-relaxed text-slate-300">{service.description}</p>
             </article>
@@ -133,11 +133,13 @@ const issuers = [...new Set(certifications.map((c) => c.issuer))];
       </Section>
 
       <Section id="skills" eyebrow="03" title="Skills">
-        <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        <div class="grid gap-3 sm:grid-cols-2">
           {skillGroups.map((group) => (
-            <div class="reveal">
+            <div class="reveal rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5">
               <h3 class="text-sm font-semibold tracking-wide text-slate-100 uppercase">{group.title}</h3>
-              <p class="mt-2.5 leading-[1.8] text-slate-300">{group.skills.join(' · ')}</p>
+              <ul class="mt-3.5 flex flex-wrap gap-1.5">
+                {group.skills.map((skill) => <li class="rounded-md bg-white/[0.05] px-2.5 py-1.5 text-[0.8125rem] font-medium text-slate-200">{skill}</li>)}
+              </ul>
             </div>
           ))}
         </div>
@@ -145,27 +147,41 @@ const issuers = [...new Set(certifications.map((c) => c.issuer))];
 
       <Section id="certifications" eyebrow="04" title="Certifications & education">
         <p class="reveal max-w-xl leading-relaxed text-slate-400">
-          Azure is my primary specialism; all certifications are listed for completeness.
+          Azure is my primary specialism, backed by Microsoft certifications in AI,
+          administration, security and data.
         </p>
-        <div class="mt-8 space-y-8">
-          {issuers.map((issuer) => (
-            <div class="reveal">
-              <h3 class="text-sm font-semibold tracking-wide text-slate-100 uppercase">{issuer}</h3>
-              <ul class="mt-3 divide-y divide-line">
-                {certifications.filter((c) => c.issuer === issuer).map((cert) => (
-                  <li class="flex items-baseline gap-4 py-3">
-                    <span class="w-20 shrink-0 rounded-md bg-sky-400/10 px-2 py-1 text-center font-mono text-xs font-semibold text-sky-300">{cert.code}</span>
-                    <span class="font-medium text-slate-100">{cert.name}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div class="mt-6 grid gap-3 lg:grid-cols-[1.35fr_1fr]">
+          <div class="reveal rounded-2xl border border-sky-400/20 bg-panel p-5 sm:p-6">
+            <h3 class="flex items-baseline justify-between text-sm font-semibold tracking-wide text-slate-100 uppercase">
+              Microsoft <span class="font-mono text-xs font-normal text-sky-300">{microsoft.length} certifications</span>
+            </h3>
+            <ul class="mt-4 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+              {microsoft.map((cert) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-[4.25rem] shrink-0 rounded-md bg-sky-400/10 px-1.5 py-1 text-center font-mono text-xs font-semibold text-sky-300">{cert.code}</span>
+                  <span class="text-[0.95rem] leading-snug font-medium text-slate-100">{cert.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="reveal rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6">
+            <h3 class="flex items-baseline justify-between text-sm font-semibold tracking-wide text-slate-100 uppercase">
+              Also certified <span class="font-mono text-xs font-normal text-slate-400">{otherCerts.length}</span>
+            </h3>
+            <ul class="mt-4 space-y-3.5">
+              {otherCerts.map((cert) => (
+                <li>
+                  <p class="text-[0.95rem] leading-snug font-medium text-slate-100">{cert.name}</p>
+                  <p class="mt-0.5 text-xs tracking-wide text-slate-400 uppercase">{cert.issuer}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <div class="mt-12 grid gap-10 sm:grid-cols-2">
-          <div class="reveal">
-            <h3 class="text-lg font-semibold text-white">Education</h3>
-            <ul class="mt-4 space-y-4">
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div class="reveal rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6">
+            <h3 class="text-base font-semibold text-white">Education</h3>
+            <ul class="mt-4 space-y-3.5">
               {education.map((item) => (
                 <li>
                   <p class="font-medium text-slate-100">{item.title}</p>
@@ -174,13 +190,13 @@ const issuers = [...new Set(certifications.map((c) => c.issuer))];
               ))}
             </ul>
           </div>
-          <div class="reveal">
-            <h3 class="text-lg font-semibold text-white">Languages</h3>
-            <ul class="mt-4 space-y-3">
+          <div class="reveal rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5 sm:p-6">
+            <h3 class="text-base font-semibold text-white">Languages</h3>
+            <ul class="mt-4 space-y-2.5">
               {languages.map((lang) => (
-                <li class="flex items-baseline justify-between border-b border-line pb-2">
+                <li class="flex items-baseline justify-between gap-4">
                   <span class="text-slate-100">{lang.name}</span>
-                  <span class="text-sm text-sky-300">{lang.level}</span>
+                  <span class="rounded-full bg-sky-400/10 px-2.5 py-0.5 text-xs font-semibold text-sky-300">{lang.level}</span>
                 </li>
               ))}
             </ul>
@@ -189,40 +205,39 @@ const issuers = [...new Set(certifications.map((c) => c.issuer))];
       </Section>
 
       <Section id="about" eyebrow="05" title="About">
-        <div class="reveal space-y-5 leading-[1.7] text-slate-300">
+        <div class="reveal max-w-2xl space-y-4 leading-[1.7] text-slate-300">
           <p>{profile.summary}</p>
           <p>{profile.summary2}</p>
           <p class="text-slate-400">
-            I also chaired my housing association (BRF) from March 2018 to June 2024 —
-            budgets, suppliers and long-term maintenance. I work in Swedish, English
-            and Arabic, with basic Spanish.
+            Outside work, I chaired my housing association (BRF) from March 2018 to
+            June 2024 — budgets, suppliers and long-term maintenance.
           </p>
         </div>
       </Section>
 
-      <Section id="contact" class="pb-8 lg:pb-10" eyebrow="06" title="Let’s talk cloud & infrastructure">
-        <div class="reveal rounded-3xl border border-sky-400/25 bg-panel p-8 sm:p-10">
-          <p class="max-w-xl leading-relaxed text-slate-300">
+      <Section id="contact" class="pb-6 lg:pb-8" eyebrow="06" title="Let’s talk cloud & infrastructure">
+        <div class="reveal rounded-3xl border border-sky-400/25 bg-gradient-to-br from-sky-400/[0.12] to-panel p-6 sm:p-8">
+          <p class="max-w-xl leading-relaxed text-slate-200">
             Based in Solna, Stockholm, working across Azure, automation and
             hybrid infrastructure. LinkedIn or email is the fastest way to reach me.
           </p>
-          <div class="mt-7 flex flex-wrap gap-3">
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
                class="rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-sky-300">
               LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
             </a>
-            <a href={`mailto:${profile.email}`} class="rounded-full border border-slate-500 px-6 py-3 font-semibold text-white transition hover:border-sky-400 hover:text-sky-300">
+            <a href={`mailto:${profile.email}`} class="rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:border-sky-400 hover:text-sky-300">
               Email me
             </a>
+            <span class="px-2 text-sm text-slate-400">{profile.email}</span>
           </div>
-          <p class="mt-4 text-sm text-slate-400">{profile.email}</p>
         </div>
       </Section>
     </main>
 
-    <footer class="border-t border-white/5 py-6 text-sm text-slate-400 lg:col-start-2">
+    <footer class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-white/[0.06] py-6 text-sm text-slate-400 lg:col-start-2">
       <p>© {year} George Sayegh · Stockholm, Sweden</p>
-      <p class="mt-1 text-xs">Built with Astro &amp; Tailwind CSS · Hosted on GitHub Pages</p>
+      <p class="text-xs">Built with Astro &amp; Tailwind CSS · Hosted on GitHub Pages</p>
     </footer>
   </div>
 </Base>
