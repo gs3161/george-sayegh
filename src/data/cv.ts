@@ -5,6 +5,7 @@ export const profile = {
   location: 'Stockholm / Solna, Sweden',
   email: 'gs3161@gmail.com',
   github: 'https://github.com/gs3161',
+  linkedin: 'https://www.linkedin.com/in/george-sayegh',
   summary:
     'Driven IT consultant focused on cloud, automation and traditional infrastructure. Certified Azure AI Engineer Associate, working across Bicep, JSON, PowerShell, Power Apps and Power Automate — as comfortable with physical and virtual infrastructure as with serverless Azure.',
   summary2:
@@ -127,28 +128,24 @@ export const skillGroups = [
 
 export const services = [
   {
-    icon: '☁',
     title: 'Cloud Consulting — Azure',
     description:
       'Designing, implementing and maintaining Azure environments that fit the organisation — landing zones, governance and day-to-day cloud operations.',
     tags: ['Azure', 'Azure Policy', 'Governance'],
   },
   {
-    icon: '⚙',
     title: 'Automation & IaC',
     description:
       'Infrastructure as code with Bicep and ARM, PowerShell automation and serverless glue (Functions, Event Grid) that removes manual, repetitive work.',
     tags: ['Bicep', 'PowerShell', 'Azure Functions'],
   },
   {
-    icon: '▦',
     title: 'Infrastructure & Operations',
     description:
       '15+ years across Windows Server, Hyper-V, Active Directory and hybrid estates — service delivery, supplier management and keeping systems running.',
     tags: ['Windows Server', 'Hyper-V', 'Service delivery'],
   },
   {
-    icon: '✦',
     title: 'AI on Azure',
     description:
       'Certified Azure AI Engineer (AI-102) exploring practical AI services on Azure and the Power Platform to create real customer value.',
@@ -156,14 +153,13 @@ export const services = [
   },
 ];
 
-// Honest, CV-based proficiency (self-assessed)
-export const proficiency = [
-  { label: 'Microsoft Azure', level: 90 },
-  { label: 'Infrastructure & Windows Server', level: 92 },
-  { label: 'Automation — PowerShell & IaC', level: 85 },
-  { label: 'Governance & Security', level: 80 },
-  { label: 'Power Platform', level: 75 },
-  { label: 'CI/CD & Azure DevOps', level: 55 },
+// Core strengths, strongest first — no invented percentages
+export const strengths = [
+  { label: 'Infrastructure & Windows Server', note: '15+ years, hybrid estates' },
+  { label: 'Microsoft Azure', note: 'AZ-104 · AI-102 certified' },
+  { label: 'Automation — PowerShell & IaC', note: 'Bicep, ARM, Functions' },
+  { label: 'Governance & security', note: 'Azure Policy, monitoring' },
+  { label: 'Power Platform', note: 'Power Apps, Power Automate' },
 ];
 
 export const certifications = [
