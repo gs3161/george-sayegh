@@ -26,8 +26,8 @@ jobs:
           node-version: 22
           package-manager: npm
         env:
-          SITE_URL: https://654465.xyz
-          BASE_PATH: /
+          SITE_URL: https://gs3161.github.io
+          BASE_PATH: /george-sayegh
   deploy:
     needs: build
     runs-on: ubuntu-latest
