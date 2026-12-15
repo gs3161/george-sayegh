@@ -27,8 +27,21 @@ export const experience: Role[] = [
     company: 'Iver Sverige AB',
     period: 'Sep 2026 — Present',
     current: true,
-    points: ['Implementing and maintaining Azure cloud environments.'],
-    tags: ['Azure', 'Cloud operations'],
+    points: [
+      'Implementing and maintaining Azure infrastructure across compute, networking, storage and identity.',
+      'Automation and infrastructure as code with Bicep and PowerShell.',
+      'Governance and security with Azure Policy, RBAC and Microsoft Entra ID.',
+      'Monitoring and observability with Azure Monitor and Log Analytics.',
+      'Hybrid cloud operations and cost optimisation.',
+    ],
+    tags: ['Azure', 'Bicep', 'PowerShell', 'Azure Policy', 'Entra ID', 'Azure Monitor'],
+  },
+  {
+    title: 'Career break — parental leave',
+    company: 'Full-time parenting',
+    period: 'Dec 2024 — Sep 2026',
+    points: ['Full-time parental leave.'],
+    tags: [],
   },
   {
     title: 'Cloud Consultant',
@@ -156,16 +169,16 @@ export const services = [
 // Core strengths, strongest first — no invented percentages
 export const strengths = [
   { label: 'Infrastructure & Windows Server', note: '15+ years, hybrid estates' },
-  { label: 'Microsoft Azure', note: 'AZ-104 · AI-102 certified' },
+  { label: 'Microsoft Azure', note: 'AI-102 certified' },
   { label: 'Automation — PowerShell & IaC', note: 'Bicep, ARM, Functions' },
   { label: 'Governance & security', note: 'Azure Policy, monitoring' },
   { label: 'Power Platform', note: 'Power Apps, Power Automate' },
 ];
 
 export const certifications = [
-  { code: 'AZ-104', name: 'Azure Administrator Associate' },
+  { code: 'AWS SAA', name: 'AWS Certified Solutions Architect — Associate (2026)' },
+  { code: 'GCP PCA', name: 'Google Professional Cloud Architect (2026)' },
   { code: 'AI-102', name: 'Azure AI Engineer Associate' },
-  { code: 'AZ-900', name: 'Azure Fundamentals' },
   { code: 'AI-900', name: 'Azure AI Fundamentals' },
   { code: 'SC-900', name: 'Security, Compliance & Identity Fundamentals' },
   { code: 'CompTIA A+', name: 'CompTIA A+ Certified' },
