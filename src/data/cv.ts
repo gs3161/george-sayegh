@@ -2,12 +2,12 @@ export const profile = {
   name: 'George Sayegh',
   role: 'Cloud Engineer',
   tagline: 'Cloud Consultant / System Administrator',
-  location: 'Stockholm / Solna, Sweden',
+  location: 'Solna, Stockholm, Sweden',
   email: 'gs3161@gmail.com',
   github: 'https://github.com/gs3161',
   linkedin: 'https://www.linkedin.com/in/george-sayegh',
   summary:
-    'Driven IT consultant focused on cloud, automation and traditional infrastructure. Certified Azure AI Engineer Associate, working across Bicep, JSON, PowerShell, Power Apps and Power Automate — as comfortable with physical and virtual infrastructure as with serverless Azure.',
+    'Driven IT consultant focused on cloud, automation and traditional infrastructure. Certified Azure AI Engineer Associate, working across Bicep, PowerShell, Power Apps and Power Automate — as comfortable with physical and virtual infrastructure as with serverless Azure.',
   summary2:
     'Experienced in service delivery, governance and supplier management. Responsible, self-motivated and stress-resistant, with a track record of earning a high level of trust from clients.',
 };
@@ -37,10 +37,10 @@ export const experience: Role[] = [
     tags: ['Azure', 'Bicep', 'PowerShell', 'Azure Policy', 'Entra ID', 'Azure Monitor'],
   },
   {
-    title: 'Career break — parental leave',
-    company: 'Full-time parenting',
+    title: 'Parental leave',
+    company: '',
     period: 'Dec 2024 — Sep 2026',
-    points: ['Full-time parental leave.'],
+    points: [],
     tags: [],
   },
   {
@@ -49,7 +49,7 @@ export const experience: Role[] = [
     period: '2022 — 2024',
     points: [
       'Designed Azure solutions with infrastructure as code and automation: Bicep / ARM templates, serverless Azure Functions, Event Grid and Table Storage, and KQL monitoring dashboards.',
-      'Built Power Apps tooling that automated resource deployment, cutting deployment time from four weeks to one week at most.',
+      'Built Power Apps tooling that automated resource deployment for non-technical users.',
     ],
     tags: ['Azure', 'Bicep', 'ARM', 'Functions', 'Event Grid', 'KQL', 'Power Apps'],
   },
@@ -79,7 +79,7 @@ export const experience: Role[] = [
     company: 'Education’s Media Group',
     period: '2013 — 2014',
     points: [
-      'Onsite support, AWS, supplier agreements, Wi-Fi, firewalls and Google Workspace administration.',
+      'On-site support, AWS, supplier agreements, Wi-Fi, firewalls and Google Workspace administration.',
     ],
     tags: ['AWS', 'Google Workspace', 'Supplier management'],
   },
@@ -115,11 +115,11 @@ export const projects = [
 export const skillGroups = [
   {
     title: 'Cloud',
-    skills: ['Microsoft Azure', 'Azure Policy', 'Bicep', 'ARM templates', 'Azure Functions', 'Event Grid', 'Table Storage', 'AWS EC2 / S3', 'Terraform (basic)', 'Infrastructure as Code'],
+    skills: ['Microsoft Azure', 'Azure Policy', 'Bicep', 'ARM templates', 'Azure Functions', 'Event Grid', 'Table Storage', 'AWS EC2 / S3', 'Infrastructure as Code'],
   },
   {
     title: 'Automation & scripting',
-    skills: ['PowerShell', 'KQL', 'JSON', 'Power Apps', 'Power Automate'],
+    skills: ['PowerShell', 'KQL', 'Power Apps', 'Power Automate'],
   },
   {
     title: 'Infrastructure',
@@ -149,7 +149,7 @@ export const services = [
   {
     title: 'Automation & IaC',
     description:
-      'Infrastructure as code with Bicep and ARM, PowerShell automation and serverless glue (Functions, Event Grid) that removes manual, repetitive work.',
+      'Infrastructure as code with Bicep and ARM, PowerShell automation and serverless services (Functions, Event Grid) that removes manual, repetitive work.',
     tags: ['Bicep', 'PowerShell', 'Azure Functions'],
   },
   {
@@ -166,14 +166,6 @@ export const services = [
   },
 ];
 
-// Core strengths, strongest first — no invented percentages
-export const strengths = [
-  { label: 'Infrastructure & Windows Server', note: '15+ years, hybrid estates' },
-  { label: 'Microsoft Azure', note: 'AI-102 certified' },
-  { label: 'Automation — PowerShell & IaC', note: 'Bicep, ARM, Functions' },
-  { label: 'Governance & security', note: 'Azure Policy, monitoring' },
-  { label: 'Power Platform', note: 'Power Apps, Power Automate' },
-];
 
 export const certifications = [
   { code: 'AWS SAA', name: 'AWS Certified Solutions Architect — Associate (2026)' },
@@ -181,13 +173,13 @@ export const certifications = [
   { code: 'AI-102', name: 'Azure AI Engineer Associate' },
   { code: 'AI-900', name: 'Azure AI Fundamentals' },
   { code: 'SC-900', name: 'Security, Compliance & Identity Fundamentals' },
-  { code: 'CompTIA A+', name: 'CompTIA A+ Certified' },
+  { code: 'A+', name: 'CompTIA A+' },
 ];
 
 export const education = [
   { title: 'IT Systems & Networks', place: 'University of Applied Sciences, Stockholm' },
   { title: 'IT & Electrical', place: 'High School, Stockholm' },
-  { title: 'People Management for Entrepreneurs', place: 'EdX' },
+  { title: 'People Management for Entrepreneurs', place: 'edX' },
 ];
 
 export const languages = [
