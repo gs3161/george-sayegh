@@ -174,8 +174,6 @@ export const certifications: Certification[] = [
   { code: 'AZ-900', name: 'Azure Fundamentals', issuer: 'Microsoft' },
   { code: 'SC-900', name: 'Microsoft Security, Compliance, and Identity Fundamentals', issuer: 'Microsoft' },
   { code: 'DP-900', name: 'Azure Data Fundamentals', issuer: 'Microsoft' },
-  { code: 'SAA', name: 'AWS Certified Solutions Architect – Associate', issuer: 'AWS' },
-  { code: 'PCA', name: 'Google Professional Cloud Architect', issuer: 'Google Cloud' },
   { code: 'A+', name: 'CompTIA A+', issuer: 'CompTIA' },
   { code: 'ITIL', name: 'ITIL Foundation', issuer: 'PeopleCert' },
 ];
