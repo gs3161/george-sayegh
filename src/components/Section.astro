@@ -1,8 +1,8 @@
 ---
-interface Props { id: string; eyebrow: string; title: string }
-const { id, eyebrow, title } = Astro.props;
+interface Props { id: string; eyebrow: string; title: string; class?: string }
+const { id, eyebrow, title, class: className = '' } = Astro.props;
 ---
-<section id={id} class="scroll-mt-20 py-12 first:pt-0 lg:scroll-mt-24 lg:py-16" aria-labelledby={`${id}-title`}>
+<section id={id} class={`scroll-mt-20 py-12 first:pt-0 lg:scroll-mt-24 lg:py-16 ${className}`} aria-labelledby={`${id}-title`}>
   <div class="flex items-baseline gap-4">
     <p class="font-mono text-xs tracking-[0.25em] text-sky-400 uppercase">{eyebrow}</p>
     <span class="h-px flex-1 bg-[#1e2a44]" aria-hidden="true"></span>
