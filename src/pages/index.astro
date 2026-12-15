@@ -7,63 +7,44 @@ import {
 } from '../data/cv';
 
 const nav = [
-  ['About', '#about'], ['Services', '#services'], ['Experience', '#experience'],
-  ['Projects', '#projects'], ['Skills', '#skills'], ['Certifications', '#certifications'],
-  ['Contact', '#contact'],
+  ['Experience', '#experience'], ['Projects', '#projects'], ['Skills', '#skills'],
+  ['Certifications', '#certifications'], ['About', '#about'], ['Contact', '#contact'],
 ];
 const year = new Date().getFullYear();
 const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/george.jpg`;
-const stats = [
-  ['15+', 'years in IT'],
-  ['Azure', 'certified · AI-102'],
-  ['3', 'fluent languages'],
-  ['Stockholm', 'based in Solna'],
-];
+const proof = ['15+ years in IT', 'Azure certified · AI-102', 'Swedish · English · Arabic — fluent'];
+const issuers = [...new Set(certifications.map((c) => c.issuer))];
 ---
 
 <Base>
-  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:grid lg:grid-cols-[22rem_1fr] lg:gap-16">
-    <!-- Sticky identity rail (desktop) / hero (mobile) -->
-    <header class="rail pt-14 pb-4 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto lg:py-12 lg:pr-2">
+  <div class="mx-auto w-full max-w-[72rem] px-5 sm:px-8 lg:grid lg:grid-cols-[20rem_1fr] lg:gap-12">
+    <header class="rail pt-10 pb-2 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:py-12 lg:pr-2">
       <div>
         <div class="flex items-center gap-5">
-          <span class="shrink-0 rounded-[1.4rem] bg-gradient-to-br from-sky-400/60 via-white/10 to-indigo-400/40 p-[3px] shadow-lg shadow-sky-950/50">
-            <img src={photo} alt="Portrait of George Sayegh" width="160" height="160" fetchpriority="high"
-                 class="block h-24 w-24 rounded-[1.25rem] object-cover object-[50%_18%] ring-1 ring-white/20 sm:h-28 sm:w-28" />
-          </span>
+          <img src={photo} alt="Portrait of George Sayegh" width="112" height="112" fetchpriority="high"
+               class="block h-20 w-20 shrink-0 rounded-full object-cover object-[50%_18%] ring-1 ring-white/15 saturate-[0.92] sm:h-28 sm:w-28" />
           <div>
-            <p class="font-mono text-xs tracking-wide text-sky-300 uppercase">
-              {profile.location}
-            </p>
-            <h1 class="mt-2 text-4xl leading-none font-extrabold tracking-tight text-white sm:text-5xl">
-              George<br />Sayegh
+            <h1 class="text-[2rem] leading-none font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+              George Sayegh
             </h1>
+            <p class="mt-3 text-lg font-semibold text-slate-100">
+              Cloud Engineer <span class="font-normal text-slate-400">at Iver Sverige AB</span>
+            </p>
           </div>
         </div>
-
-        <p class="mt-5 text-xl font-semibold text-slate-100">
-          Cloud Engineer <span class="font-normal text-slate-400">at Iver Sverige AB</span>
-        </p>
-        <p class="mt-3 max-w-md leading-relaxed text-slate-300">
+        <p class="mt-5 max-w-md text-lg leading-relaxed text-slate-300">
           I build and run <span class="font-semibold text-sky-300">Azure cloud environments</span> —
-          automated, governed, and built to last. From serverless functions to the
-          physical infrastructure underneath.
+          automated, governed, and built to last.
         </p>
-
-        <dl class="mt-6 grid max-w-md grid-cols-2 gap-x-6 gap-y-4">
-          {stats.map(([value, label]) => (
-            <div class="flex flex-col">
-              <dt class="order-2 mt-0.5 text-xs tracking-wide text-slate-400 uppercase">{label}</dt>
-              <dd class="order-1 font-mono text-base font-semibold text-white sm:text-lg">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
+        <ul class="mt-6 space-y-1.5 text-sm text-slate-300" aria-label="Key facts">
+          {proof.map((item) => <li class="flex gap-2"><span class="text-sky-400" aria-hidden="true">—</span>{item}</li>)}
+          <li class="flex gap-2"><span class="text-sky-400" aria-hidden="true">—</span>{profile.location}</li>
+        </ul>
         <nav class="mt-8 hidden lg:block" aria-label="Sections">
-          <ul class="space-y-2.5">
+          <ul class="space-y-1">
             {nav.map(([label, href]) => (
               <li>
-                <a href={href} class="rail-link group flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-slate-400 uppercase hover:text-white">
+                <a href={href} class="rail-link group flex items-center gap-3 py-1.5 font-mono text-xs tracking-[0.2em] text-slate-400 uppercase hover:text-white">
                   <span class="rail-line h-px w-8 bg-slate-600" aria-hidden="true"></span>
                   {label}
                 </a>
@@ -72,137 +53,116 @@ const stats = [
           </ul>
         </nav>
       </div>
-
-      <div class="mt-10 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-10">
+      <div class="mt-8 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-10">
         <a href={`mailto:${profile.email}`}
-           class="rounded-full bg-sky-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
+           class="rounded-full bg-sky-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
           Email me
         </a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
-           class="rounded-full border border-slate-600 px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
-          LinkedIn ↗
+           class="rounded-full border border-slate-500 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
+          LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
         </a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer"
-           class="rounded-full border border-slate-600 px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
-          GitHub ↗
+           class="px-2 py-3 text-sm font-semibold text-slate-300 underline-offset-4 transition hover:text-sky-300 hover:underline">
+          GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
         </a>
       </div>
     </header>
 
-    <main id="main" class="min-w-0 pb-2 lg:pt-20 lg:pb-6">
-      <!-- About -->
-      <Section id="about" eyebrow="01 · Profile" title="Cloud, automation, infrastructure">
-        <div class="reveal space-y-5 text-[1.05rem] leading-relaxed text-slate-300">
-          <p>{profile.summary}</p>
-          <p>{profile.summary2}</p>
-          <p class="text-slate-400">
-            Outside client work, I chaired my housing association (BRF)
-            from March 2018 to June 2024 — budgets, suppliers and long-term
-            maintenance included. I work in Swedish, English and Arabic,
-            with basic Spanish.
-          </p>
-        </div>
-      </Section>
+    <nav class="sticky top-0 z-40 -mx-5 overflow-x-auto bg-[#070b14]/85 px-5 backdrop-blur lg:hidden" aria-label="Sections">
+      <ul class="flex gap-2 py-3">
+        {nav.map(([label, href]) => (
+          <li><a href={href} class="flex min-h-11 items-center rounded-full border border-line px-4 text-sm whitespace-nowrap text-slate-200">{label}</a></li>
+        ))}
+      </ul>
+    </nav>
 
-      <!-- What I do -->
-      <Section id="services" eyebrow="02 · Services" title="What I do">
-        <div class="grid gap-4 sm:grid-cols-2">
-          {services.map((service, i) => (
-            <article class="reveal group flex h-full flex-col rounded-2xl border border-[#1e2a44] bg-[#0c1322]/80 p-6 transition hover:-translate-y-0.5 hover:border-sky-400/50">
-              <p class="font-mono text-xs text-sky-400">{String(i + 1).padStart(2, '0')}</p>
-              <h3 class="mt-3 text-lg font-semibold text-white group-hover:text-sky-300">{service.title}</h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-slate-300">{service.description}</p>
-              <ul class="mt-auto flex flex-wrap gap-2 pt-4" aria-label="Focus areas">
-                {service.tags.map((tag) => (
-                  <li class="rounded-full bg-sky-400/10 px-3 py-1 font-mono text-xs text-sky-300">{tag}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </Section>
-
-      <!-- Experience -->
-      <Section id="experience" eyebrow="03 · Career" title="Experience">
-        <ol class="space-y-3">
+    <main id="main" tabindex="-1" class="min-w-0 pb-2 lg:pt-16 lg:pb-6">
+      <Section id="experience" eyebrow="01" title="Experience">
+        <ol class="divide-y divide-line">
           {experience.map((role) => (
-            <li class="exp-row reveal grid gap-2 rounded-2xl border border-[#16213a]/70 p-4 sm:grid-cols-[8.5rem_1fr] sm:gap-6 sm:p-5">
+            <li class:list={['reveal grid gap-2 py-6 first:pt-0 sm:grid-cols-[9.5rem_1fr] sm:gap-6',
+              role.current && 'rounded-2xl border border-line border-l-2 border-l-sky-400 bg-panel p-5 sm:p-6']}>
               <div class="flex flex-wrap items-center gap-x-3 gap-y-2 sm:flex-col sm:items-start">
-                <p class="font-mono text-xs leading-5 tracking-wide whitespace-nowrap text-slate-400 uppercase">{role.period}</p>
-                {role.current && <span class="rounded-full bg-emerald-400/15 px-2.5 py-1 font-mono text-[0.65rem] font-semibold tracking-wide text-emerald-300 uppercase">Current</span>}
+                <p class="font-mono text-xs leading-5 tracking-wide text-slate-400 uppercase">{role.period}</p>
+                {role.current && <span class="flex items-center gap-1.5 text-xs font-semibold text-sky-300"><span class="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>Current</span>}
               </div>
               <div>
                 <h3 class="text-lg font-semibold text-white">
                   {role.title}{role.company && <span class="font-normal text-sky-300"> · {role.company}</span>}
                 </h3>
                 {role.points.length > 0 && (
-                <ul class="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed text-slate-300 marker:text-sky-500">
+                <ul class="mt-2 list-disc space-y-1.5 pl-5 leading-[1.7] text-slate-300 marker:text-sky-500">
                   {role.points.map((point) => <li>{point}</li>)}
                 </ul>
                 )}
                 {role.tags.length > 0 && (
-                <ul class="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
-                  {role.tags.map((tag) => (
-                    <li class="rounded-full bg-sky-400/10 px-3 py-1 font-mono text-xs text-sky-200">{tag}</li>
-                  ))}
-                </ul>
+                <p class="mt-3 text-[0.8125rem] text-slate-400">{role.tags.join(' · ')}</p>
                 )}
               </div>
             </li>
           ))}
         </ol>
-        <p class="reveal mt-8 leading-relaxed text-slate-400">{earlier}</p>
+        <p class="reveal mt-6 text-sm leading-relaxed text-slate-400">{earlier}</p>
       </Section>
 
-      <!-- Projects -->
-      <Section id="projects" eyebrow="04 · Selected work" title="Key projects">
-        <div class="space-y-4">
+      <Section id="projects" eyebrow="02" title="Selected projects">
+        <div class="divide-y divide-line">
           {projects.map((project, i) => (
-            <article class="reveal group grid gap-3 rounded-2xl border border-[#1e2a44] bg-[#0c1322]/80 p-5 transition hover:border-sky-400/50 sm:grid-cols-[3rem_1fr]">
+            <article class="reveal grid gap-3 py-6 first:pt-0 sm:grid-cols-[3rem_1fr]">
               <p class="font-mono text-sm text-sky-400">{String(i + 1).padStart(2, '0')}</p>
               <div>
-                <h3 class="text-lg font-semibold text-white group-hover:text-sky-300">
+                <h3 class="text-lg font-semibold text-white">
                   {project.title} <span class="text-sm font-normal text-slate-400">· {project.org}</span>
                 </h3>
-                <p class="mt-2 leading-relaxed text-slate-300">{project.description}</p>
-                <ul class="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
-                  {project.tags.map((tag) => (
-                    <li class="rounded-full bg-sky-400/10 px-3 py-1 font-mono text-xs text-sky-300">{tag}</li>
-                  ))}
-                </ul>
+                <p class="mt-2 leading-[1.7] text-slate-300">{project.description}</p>
+                <p class="mt-3 text-[0.8125rem] text-slate-400">{project.tags.join(' · ')}</p>
               </div>
+            </article>
+          ))}
+        </div>
+        <h3 class="mt-10 text-lg font-semibold text-white">Focus areas</h3>
+        <div class="mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          {services.map((service) => (
+            <article class="reveal">
+              <h4 class="font-semibold text-slate-100">{service.title}</h4>
+              <p class="mt-1.5 text-[0.95rem] leading-relaxed text-slate-300">{service.description}</p>
             </article>
           ))}
         </div>
       </Section>
 
-      <!-- Skills -->
-      <Section id="skills" eyebrow="05 · Toolbox" title="Skills">
-        <div class="gap-4 sm:columns-2">
+      <Section id="skills" eyebrow="03" title="Skills">
+        <div class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
           {skillGroups.map((group) => (
-            <div class="reveal mb-4 break-inside-avoid rounded-2xl border border-[#1e2a44] bg-[#0c1322]/80 p-5">
-              <h3 class="font-semibold text-white">{group.title}</h3>
-              <ul class="mt-4 flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <li class="rounded-md bg-white/5 px-2.5 py-1 text-sm text-slate-200">{skill}</li>
-                ))}
-              </ul>
+            <div class="reveal">
+              <h3 class="text-sm font-semibold tracking-wide text-slate-100 uppercase">{group.title}</h3>
+              <p class="mt-2.5 leading-[1.8] text-slate-300">{group.skills.join(' · ')}</p>
             </div>
           ))}
         </div>
       </Section>
 
-      <!-- Credentials -->
-      <Section id="certifications" eyebrow="06 · Certifications" title="Certifications & education">
-        <ul class="grid gap-3 sm:grid-cols-2">
-          {certifications.map((cert) => (
-            <li class="reveal flex items-start gap-4 rounded-2xl border border-[#1e2a44] bg-[#0c1322]/80 p-4">
-              <span class="shrink-0 rounded-lg bg-sky-400/10 px-3 py-2 font-mono text-sm font-semibold whitespace-nowrap text-sky-300">{cert.code}</span>
-              <span class="pt-1.5 text-[0.95rem] leading-snug font-medium text-slate-100">{cert.name}</span>
-            </li>
+      <Section id="certifications" eyebrow="04" title="Certifications & education">
+        <p class="reveal max-w-xl leading-relaxed text-slate-400">
+          Azure is my primary specialism; all certifications are listed for completeness.
+        </p>
+        <div class="mt-8 space-y-8">
+          {issuers.map((issuer) => (
+            <div class="reveal">
+              <h3 class="text-sm font-semibold tracking-wide text-slate-100 uppercase">{issuer}</h3>
+              <ul class="mt-3 divide-y divide-line">
+                {certifications.filter((c) => c.issuer === issuer).map((cert) => (
+                  <li class="flex items-baseline gap-4 py-3">
+                    <span class="w-20 shrink-0 rounded-md bg-sky-400/10 px-2 py-1 text-center font-mono text-xs font-semibold text-sky-300">{cert.code}</span>
+                    <span class="font-medium text-slate-100">{cert.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-        <div class="mt-10 grid gap-10 sm:grid-cols-2">
+        </div>
+        <div class="mt-12 grid gap-10 sm:grid-cols-2">
           <div class="reveal">
             <h3 class="text-lg font-semibold text-white">Education</h3>
             <ul class="mt-4 space-y-4">
@@ -218,9 +178,9 @@ const stats = [
             <h3 class="text-lg font-semibold text-white">Languages</h3>
             <ul class="mt-4 space-y-3">
               {languages.map((lang) => (
-                <li class="flex items-baseline justify-between border-b border-[#1e2a44] pb-2">
+                <li class="flex items-baseline justify-between border-b border-line pb-2">
                   <span class="text-slate-100">{lang.name}</span>
-                  <span class="font-mono text-sm text-sky-300">{lang.level}</span>
+                  <span class="text-sm text-sky-300">{lang.level}</span>
                 </li>
               ))}
             </ul>
@@ -228,33 +188,41 @@ const stats = [
         </div>
       </Section>
 
-      <!-- Contact -->
-      <Section id="contact" class="pb-8 lg:pb-10" eyebrow="07 · Contact" title="Let’s talk cloud & infrastructure">
-        <div class="reveal relative overflow-hidden rounded-3xl border border-sky-400/25 bg-gradient-to-br from-sky-400/10 via-[#0c1322] to-indigo-400/10 p-8 sm:p-10">
-          <p class="max-w-xl leading-relaxed text-slate-300">
-            Based in Solna, Stockholm, and working across Azure, automation and
-            hybrid infrastructure. Email or LinkedIn is the fastest way to reach me.
+      <Section id="about" eyebrow="05" title="About">
+        <div class="reveal space-y-5 leading-[1.7] text-slate-300">
+          <p>{profile.summary}</p>
+          <p>{profile.summary2}</p>
+          <p class="text-slate-400">
+            I also chaired my housing association (BRF) from March 2018 to June 2024 —
+            budgets, suppliers and long-term maintenance. I work in Swedish, English
+            and Arabic, with basic Spanish.
           </p>
-          <div class="mt-7 flex flex-wrap gap-3">
-            <a href={`mailto:${profile.email}`} class="rounded-full bg-sky-400 px-6 py-3 font-semibold break-all text-slate-950 transition hover:bg-sky-300">
-              {profile.email}
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
-               class="rounded-full border border-slate-500 px-6 py-3 font-semibold text-white transition hover:border-sky-400 hover:text-sky-300">
-              LinkedIn ↗
-            </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer"
-               class="rounded-full border border-slate-500 px-6 py-3 font-semibold text-white transition hover:border-sky-400 hover:text-sky-300">
-              GitHub ↗
-            </a>
-          </div>
         </div>
       </Section>
 
-      <footer class="border-t border-white/5 py-6 text-sm text-slate-400">
-        <p>© {year} George Sayegh · Stockholm, Sweden</p>
-        <p class="mt-1 font-mono text-xs">Built with Astro &amp; Tailwind CSS · Hosted on GitHub Pages</p>
-      </footer>
+      <Section id="contact" class="pb-8 lg:pb-10" eyebrow="06" title="Let’s talk cloud & infrastructure">
+        <div class="reveal rounded-3xl border border-sky-400/25 bg-panel p-8 sm:p-10">
+          <p class="max-w-xl leading-relaxed text-slate-300">
+            Based in Solna, Stockholm, working across Azure, automation and
+            hybrid infrastructure. LinkedIn or email is the fastest way to reach me.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
+               class="rounded-full bg-sky-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-sky-300">
+              LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
+            </a>
+            <a href={`mailto:${profile.email}`} class="rounded-full border border-slate-500 px-6 py-3 font-semibold text-white transition hover:border-sky-400 hover:text-sky-300">
+              Email me
+            </a>
+          </div>
+          <p class="mt-4 text-sm text-slate-400">{profile.email}</p>
+        </div>
+      </Section>
     </main>
+
+    <footer class="border-t border-white/5 py-6 text-sm text-slate-400 lg:col-start-2">
+      <p>© {year} George Sayegh · Stockholm, Sweden</p>
+      <p class="mt-1 text-xs">Built with Astro &amp; Tailwind CSS · Hosted on GitHub Pages</p>
+    </footer>
   </div>
 </Base>

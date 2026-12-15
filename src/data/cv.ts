@@ -1,15 +1,15 @@
 export const profile = {
   name: 'George Sayegh',
   role: 'Cloud Engineer',
-  tagline: 'Cloud Consultant / System Administrator',
+  tagline: 'Azure · Automation · Hybrid infrastructure',
   location: 'Solna, Stockholm, Sweden',
   email: 'gs3161@gmail.com',
   github: 'https://github.com/gs3161',
   linkedin: 'https://www.linkedin.com/in/george-sayegh',
   summary:
-    'Driven IT consultant focused on cloud, automation and traditional infrastructure. Certified Azure AI Engineer Associate, working across Bicep, PowerShell, Power Apps and Power Automate — as comfortable with physical and virtual infrastructure as with serverless Azure.',
+    'I am a Cloud Engineer specialising in Microsoft Azure, automation and hybrid infrastructure — Bicep, PowerShell and Power Platform on one side, physical and virtual infrastructure on the other.',
   summary2:
-    'Experienced in service delivery, governance and supplier management. Responsible, self-motivated and stress-resistant, with a track record of earning a high level of trust from clients.',
+    'My background spans service delivery, governance and supplier management, including a Sweden-wide server replacement programme and self-service Azure deployment tooling.',
 };
 
 export interface Role {
@@ -28,19 +28,18 @@ export const experience: Role[] = [
     period: 'Sep 2026 — Present',
     current: true,
     points: [
-      'Implementing and maintaining Azure infrastructure across compute, networking, storage and identity.',
-      'Automation and infrastructure as code with Bicep and PowerShell.',
-      'Governance and security with Azure Policy, RBAC and Microsoft Entra ID.',
-      'Monitoring and observability with Azure Monitor and Log Analytics.',
-      'Hybrid cloud operations and cost optimisation.',
+      'Cloud Engineer in the Public Cloud team: cloud operations and optimisation for customer environments.',
+      'Automation and infrastructure as code with PowerShell, Bicep and Terraform.',
+      'Microsoft 365 and Microsoft Entra ID administration and governance.',
+      'Customer projects, including problem and change work.',
     ],
-    tags: ['Azure', 'Bicep', 'PowerShell', 'Azure Policy', 'Entra ID', 'Azure Monitor'],
+    tags: ['Azure', 'Bicep', 'PowerShell', 'Terraform', 'Microsoft 365', 'Entra ID'],
   },
   {
     title: 'Parental leave',
     company: '',
     period: 'Dec 2024 — Sep 2026',
-    points: [],
+    points: ['Returned to work September 2026.'],
     tags: [],
   },
   {
@@ -115,7 +114,7 @@ export const projects = [
 export const skillGroups = [
   {
     title: 'Cloud',
-    skills: ['Microsoft Azure', 'Azure Policy', 'Bicep', 'ARM templates', 'Azure Functions', 'Event Grid', 'Table Storage', 'AWS EC2 / S3', 'Infrastructure as Code'],
+    skills: ['Microsoft Azure', 'Azure Policy', 'Bicep', 'ARM templates', 'Azure Functions', 'Event Grid', 'Table Storage', 'Infrastructure as Code'],
   },
   {
     title: 'Automation & scripting',
@@ -127,11 +126,11 @@ export const skillGroups = [
   },
   {
     title: 'DevOps & ways of working',
-    skills: ['Azure DevOps', 'Git', 'CI/CD', 'Agile / Scrum'],
+    skills: ['Azure DevOps', 'Git', 'Agile / Scrum'],
   },
   {
     title: 'Security & monitoring',
-    skills: ['Azure Monitor', 'Firewalls', 'Certificates'],
+    skills: ['Azure Monitor', 'Firewalls', 'Certificate management'],
   },
   {
     title: 'Platforms & tools',
@@ -141,9 +140,9 @@ export const skillGroups = [
 
 export const services = [
   {
-    title: 'Cloud Consulting — Azure',
+    title: 'Azure Cloud Engineering',
     description:
-      'Designing, implementing and maintaining Azure environments that fit the organisation — landing zones, governance and day-to-day cloud operations.',
+      'Implementing and maintaining Azure environments — governance, identity and day-to-day cloud operations.',
     tags: ['Azure', 'Azure Policy', 'Governance'],
   },
   {
@@ -155,25 +154,30 @@ export const services = [
   {
     title: 'Infrastructure & Operations',
     description:
-      '15+ years across Windows Server, Hyper-V, Active Directory and hybrid estates — service delivery, supplier management and keeping systems running.',
+      '15+ years in IT, including Windows Server, Hyper-V, Active Directory and hybrid estates — service delivery, supplier management and keeping systems running.',
     tags: ['Windows Server', 'Hyper-V', 'Service delivery'],
   },
   {
     title: 'AI on Azure',
     description:
-      'Certified Azure AI Engineer (AI-102) exploring practical AI services on Azure and the Power Platform to create real customer value.',
+      'Azure AI Engineer Associate (AI-102) — practical AI services on Azure and the Power Platform.',
     tags: ['AI-102', 'Azure AI', 'Power Platform'],
   },
 ];
 
 
-export const certifications = [
-  { code: 'AI-102', name: 'Azure AI Engineer Associate' },
-  { code: 'AZ-104', name: 'Azure Administrator Associate' },
-  { code: 'AI-900', name: 'Azure AI Fundamentals' },
-  { code: 'AZ-900', name: 'Azure Fundamentals' },
-  { code: 'SC-900', name: 'Security, Compliance & Identity Fundamentals' },
-  { code: 'A+', name: 'CompTIA A+' },
+export interface Certification { code: string; name: string; issuer: string }
+export const certifications: Certification[] = [
+  { code: 'AI-102', name: 'Azure AI Engineer Associate', issuer: 'Microsoft' },
+  { code: 'AZ-104', name: 'Azure Administrator Associate', issuer: 'Microsoft' },
+  { code: 'AI-900', name: 'Azure AI Fundamentals', issuer: 'Microsoft' },
+  { code: 'AZ-900', name: 'Azure Fundamentals', issuer: 'Microsoft' },
+  { code: 'SC-900', name: 'Microsoft Security, Compliance, and Identity Fundamentals', issuer: 'Microsoft' },
+  { code: 'DP-900', name: 'Azure Data Fundamentals', issuer: 'Microsoft' },
+  { code: 'SAA', name: 'AWS Certified Solutions Architect – Associate', issuer: 'AWS' },
+  { code: 'PCA', name: 'Google Professional Cloud Architect', issuer: 'Google Cloud' },
+  { code: 'A+', name: 'CompTIA A+', issuer: 'CompTIA' },
+  { code: 'ITIL', name: 'ITIL Foundation', issuer: 'PeopleCert' },
 ];
 
 export const education = [

@@ -2,11 +2,9 @@
 interface Props { id: string; eyebrow: string; title: string; class?: string }
 const { id, eyebrow, title, class: className = '' } = Astro.props;
 ---
-<section id={id} class={`scroll-mt-20 py-12 first:pt-0 lg:scroll-mt-24 lg:py-16 ${className}`} aria-labelledby={`${id}-title`}>
-  <div class="flex items-baseline gap-4">
-    <p class="font-mono text-xs tracking-[0.25em] text-sky-400 uppercase">{eyebrow}</p>
-    <span class="h-px flex-1 bg-[#1e2a44]" aria-hidden="true"></span>
-  </div>
-  <h2 id={`${id}-title`} class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h2>
-  <div class="mt-8"><slot /></div>
+<section id={id} tabindex="-1" class={`scroll-mt-24 py-14 first:pt-10 lg:scroll-mt-16 lg:py-20 lg:first:pt-0 ${className}`} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="flex items-baseline gap-3 text-3xl font-bold tracking-tight text-white lg:text-4xl">
+    <span class="font-mono text-sm font-normal text-sky-400">{eyebrow}</span>{title}
+  </h2>
+  <div class="mt-10"><slot /></div>
 </section>

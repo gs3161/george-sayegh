@@ -5,7 +5,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-ink: #070b14;
   --color-panel: #0c1322;
-  --color-line: #1e2a44;
+  --color-line: #2a3a5c;
   --color-accent: #38bdf8;
 }
 
@@ -34,8 +34,6 @@ body {
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; } }
 
-@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
 
 /* Sticky-rail nav: line grows on hover / active section */
 .rail-link { transition: color .2s ease; }
@@ -53,3 +51,11 @@ body {
 .rail { scrollbar-width: thin; scrollbar-color: rgba(56,189,248,.35) transparent; }
 .rail::-webkit-scrollbar { width: 4px; }
 .rail::-webkit-scrollbar-thumb { background: rgba(56,189,248,.35); border-radius: 999px; }
+
+@media print {
+  body { background: #fff; color: #111; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+  nav, .rail a { display: none !important; }
+  * { color: #111 !important; background: transparent !important; border-color: #ccc !important; }
+  li, article { break-inside: avoid; }
+}
