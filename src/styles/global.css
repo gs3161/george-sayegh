@@ -5,7 +5,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-ink: #070b14;
   --color-panel: #0c1322;
-  --color-line: #2a3a5c;
+  --color-line: #22304d;
   --color-accent: #38bdf8;
 }
 
@@ -17,8 +17,7 @@ html { scroll-behavior: smooth; }
 
 body {
   background:
-    radial-gradient(70rem 36rem at 85% -10%, rgba(56,189,248,.13), transparent 60%),
-    radial-gradient(50rem 30rem at -10% 20%, rgba(129,140,248,.10), transparent 60%),
+    radial-gradient(60rem 32rem at 85% -10%, rgba(56,189,248,.10), transparent 60%),
     var(--color-ink);
   color: #dbe4f3;
   font-family: var(--font-sans);
@@ -40,12 +39,6 @@ body {
 .rail-link .rail-line { transition: width .25s ease, background-color .25s ease; }
 .rail-link:hover .rail-line, .rail-link.is-active .rail-line { width: 3.5rem; background: var(--color-accent); }
 .rail-link.is-active { color: #fff; }
-
-/* Experience rows: subtle highlight on hover */
-.exp-row { transition: background-color .2s ease, border-color .2s ease; }
-@media (hover: hover) {
-  .exp-row:hover { background: rgba(56,189,248,.045); border-color: rgba(56,189,248,.35); }
-}
 
 /* Sticky rail scrolls internally on short viewports */
 .rail { scrollbar-width: thin; scrollbar-color: rgba(56,189,248,.35) transparent; }
