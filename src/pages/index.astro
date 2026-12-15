@@ -19,30 +19,30 @@ const otherCerts = certifications.filter((c) => c.issuer !== 'Microsoft');
 
 <Base>
   <div class="mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-14">
-    <header class="pt-10 pb-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:py-12 lg:pr-1 rail">
+    <header class="pt-10 pb-4 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto lg:py-10 lg:pr-1 rail">
       <div>
         <img src={photo} alt="Portrait of George Sayegh" width="112" height="112" fetchpriority="high"
-             class="block h-24 w-24 rounded-3xl object-cover object-[50%_18%] shadow-lg shadow-black/40 ring-1 ring-white/15 saturate-[0.95] sm:h-28 sm:w-28" />
-        <h1 class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
+             class="block h-24 w-24 rounded-3xl object-cover object-[50%_18%] shadow-lg shadow-black/40 ring-1 ring-white/15 saturate-[0.95] sm:h-28 sm:w-28 lg:h-[5.5rem] lg:w-[5.5rem] lg:rounded-2xl" />
+        <h1 class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] text-white sm:text-5xl lg:mt-5 lg:text-[2.625rem]">
           George<br />Sayegh
         </h1>
-        <p class="mt-3 text-lg font-semibold text-slate-100">
+        <p class="mt-3 text-lg font-semibold text-slate-100 lg:mt-2.5 lg:text-base">
           Cloud Engineer <span class="font-normal whitespace-nowrap text-slate-400">· Iver Sverige AB</span>
         </p>
-        <p class="mt-4 max-w-md leading-relaxed text-slate-300">
+        <p class="mt-4 max-w-md leading-relaxed text-slate-300 lg:mt-3 lg:text-[0.95rem] lg:leading-normal">
           I build and run <span class="font-semibold text-sky-300">Azure cloud environments</span> —
           automated, governed, and built to last.
         </p>
-        <ul class="mt-6 flex max-w-md flex-wrap gap-2" aria-label="Key facts">
+        <ul class="mt-6 flex max-w-md flex-wrap gap-2 lg:mt-5 lg:gap-1.5" aria-label="Key facts">
           {proof.map((item) => (
-            <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[0.8125rem] font-medium text-slate-200">{item}</li>
+            <li class="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[0.8125rem] font-medium whitespace-nowrap text-slate-200 lg:px-2.5 lg:py-1 lg:text-xs">{item}</li>
           ))}
         </ul>
-        <nav class="mt-9 hidden lg:block" aria-label="Sections">
+        <nav class="mt-6 hidden lg:block" aria-label="Sections">
           <ul class="space-y-0.5">
             {nav.map(([label, href]) => (
               <li>
-                <a href={href} class="rail-link group flex items-center gap-3 rounded-lg px-2 py-2 font-mono text-xs tracking-[0.18em] text-slate-400 uppercase transition hover:bg-white/[0.04] hover:text-white">
+                <a href={href} class="rail-link group flex items-center gap-3 rounded-lg px-2 py-1.5 font-mono text-xs tracking-[0.18em] text-slate-400 uppercase transition hover:bg-white/[0.04] hover:text-white">
                   <span class="rail-line h-px w-7 bg-slate-600" aria-hidden="true"></span>
                   {label}
                 </a>
@@ -51,17 +51,17 @@ const otherCerts = certifications.filter((c) => c.issuer !== 'Microsoft');
           </ul>
         </nav>
       </div>
-      <div class="mt-8 flex flex-wrap items-center gap-2.5 lg:mt-auto lg:pt-10">
+      <div class="mt-8 grid max-w-md grid-cols-3 gap-2 lg:mt-auto lg:max-w-none lg:pt-6">
         <a href={`mailto:${profile.email}`}
-           class="rounded-full bg-sky-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
+           class="rounded-full bg-sky-400 px-2 py-2 text-center text-sm font-semibold whitespace-nowrap text-slate-950 transition hover:bg-sky-300">
           Email me
         </a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
-           class="rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
+           class="rounded-full border border-white/20 px-2 py-2 text-center text-sm font-semibold whitespace-nowrap text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
           LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
         </a>
         <a href={profile.github} target="_blank" rel="noopener noreferrer"
-           class="px-2 py-2.5 text-sm font-semibold text-slate-300 underline-offset-4 transition hover:text-sky-300 hover:underline">
+           class="rounded-full border border-white/20 px-2 py-2 text-center text-sm font-semibold whitespace-nowrap text-slate-100 transition hover:border-sky-400 hover:text-sky-300">
           GitHub <span aria-hidden="true">↗</span><span class="sr-only">(opens in new tab)</span>
         </a>
       </div>
