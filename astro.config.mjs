@@ -8,8 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 // - Project repo alternative: https://gs3161.github.io/<repo>/
 //   set SITE_URL=https://gs3161.github.io and BASE_PATH=/<repo> in the
 //   GitHub Actions workflow env (see .github/workflows/deploy.yml).
-const site = process.env.SITE_URL ?? 'https://654465.xyz';
-const base = process.env.BASE_PATH ?? '/';
+const site = process.env.SITE_URL ?? 'https://gs3161.github.io';
+const base = process.env.BASE_PATH ?? '/george-sayegh';
 
 export default defineConfig({
   site,
