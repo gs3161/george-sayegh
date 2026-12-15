@@ -15,9 +15,9 @@ const year = new Date().getFullYear();
 const photo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/george.jpg`;
 const stats = [
   ['15+', 'years in IT'],
-  ['AWS · GCP · Azure', 'Cloud certified'],
-  ['4→1 weeks', 'deployment time cut'],
-  ['9 / 10', 'customer satisfaction'],
+  ['Azure', 'certified · AI-102'],
+  ['3', 'fluent languages'],
+  ['Stockholm', 'based in Solna'],
 ];
 ---
 
@@ -32,8 +32,7 @@ const stats = [
                  class="block h-24 w-24 rounded-[1.25rem] object-cover object-[50%_18%] ring-1 ring-white/20 sm:h-28 sm:w-28" />
           </span>
           <div>
-            <p class="flex items-center gap-2 font-mono text-xs tracking-wide text-sky-300 uppercase">
-              <span class="pulse-dot inline-block h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            <p class="font-mono text-xs tracking-wide text-sky-300 uppercase">
               {profile.location}
             </p>
             <h1 class="mt-2 text-4xl leading-none font-extrabold tracking-tight text-white sm:text-5xl">
@@ -97,9 +96,9 @@ const stats = [
           <p>{profile.summary}</p>
           <p>{profile.summary2}</p>
           <p class="text-slate-400">
-            Outside client work, George chaired his housing association (BRF)
+            Outside client work, I chaired my housing association (BRF)
             from March 2018 to June 2024 — budgets, suppliers and long-term
-            maintenance included. He works in Swedish, English and Arabic,
+            maintenance included. I work in Swedish, English and Arabic,
             with basic Spanish.
           </p>
         </div>
