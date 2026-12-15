@@ -168,10 +168,10 @@ export const services = [
 
 
 export const certifications = [
-  { code: 'AWS SAA', name: 'AWS Certified Solutions Architect — Associate (2026)' },
-  { code: 'GCP PCA', name: 'Google Professional Cloud Architect (2026)' },
   { code: 'AI-102', name: 'Azure AI Engineer Associate' },
+  { code: 'AZ-104', name: 'Azure Administrator Associate' },
   { code: 'AI-900', name: 'Azure AI Fundamentals' },
+  { code: 'AZ-900', name: 'Azure Fundamentals' },
   { code: 'SC-900', name: 'Security, Compliance & Identity Fundamentals' },
   { code: 'A+', name: 'CompTIA A+' },
 ];
